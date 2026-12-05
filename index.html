@@ -1,0 +1,9 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Geoportal Chingaza</title></head>
+<body style="font-family:system-ui;padding:24px"><p id="m">Abriendo el geoportal…</p>
+<script>
+fetch('url.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  if(!/^https:\/\/[a-z0-9.-]+\/sig-pchi-9377\/$/.test(d.url))throw 0;
+  location.replace(d.url);
+}).catch(()=>{document.getElementById('m').textContent='El geoportal no está disponible en este momento. Intenta de nuevo en unos minutos.'});
+</script></body></html>
